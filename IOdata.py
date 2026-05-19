@@ -1,110 +1,84 @@
 from models import Member, Provider, Service
-from linked_list import LinkedList
+
+# ──────────────────────────────────────────────
+#  Sort key helpers
+# ──────────────────────────────────────────────
+
+def member_name_key(m):
+    return m.name.lower()
+
+def provider_name_key(p):
+    return p.name.lower()
+
+def service_name_key(s):
+    return s.service_name.lower()
 
 
-def load_members(filename):
-    members = LinkedList()
+# ──────────────────────────────────────────────
+#  Data loading / saving
+# ──────────────────────────────────────────────
 
-    with open(filename, "r") as file:
-        for line in file:
-            line = line.strip()
-
-            if not line:
-                continue
-
-            parts = line.split(",")
-
-            if len(parts) != 7:
-                continue
-
-            member_id = parts[0].strip()
-            name = parts[1].strip()
-            street = parts[2].strip()
-            city = parts[3].strip()
-            state = parts[4].strip()
-            zip_code = parts[5].strip()
-            status = parts[6].strip()
-
-            member = Member(member_id, name, street, city, state, zip_code, status)
-            members.insert_sorted(member)
-
+def load_members(filename="members.txt"):
+    members = []
+    try:
+        with open(filename, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                parts = [p.strip() for p in line.split(",")]
+                if len(parts) != 7:
+                    continue
+                members.append(Member(*parts))
+    except FileNotFoundError:
+        print(f"Error: could not find {filename}")
+    members.sort(key=member_name_key)
     return members
 
 
-def load_providers(filename):
-    providers = LinkedList()
-
-
-    with open(filename, "r") as file:
-        for line in file:
-            line = line.strip()
-
-            if not line:
-                 continue
-
-            parts = line.split(",")
-
-            if len(parts) != 6:
-                 continue
-
-            provider_id = parts[0].strip()
-            name = parts[1].strip()
-            street = parts[2].strip()
-            city = parts[3].strip()
-            state = parts[4].strip()
-            zip_code = parts[5].strip()
-
-            provider = Provider(provider_id, name, street, city, state, zip_code)
-            providers.insert_sorted(provider)
-
-
+def load_providers(filename="providers.txt"):
+    providers = []
+    try:
+        with open(filename, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                parts = [p.strip() for p in line.split(",")]
+                if len(parts) != 6:
+                    continue
+                providers.append(Provider(*parts))
+    except FileNotFoundError:
+        print(f"Error: could not find {filename}")
+    providers.sort(key=provider_name_key)
     return providers
 
 
-def load_services(filename):
-    services = LinkedList()
-
-
-    with open(filename, "r") as file:
-        for line in file:
-            line = line.strip()
-
-            if not line:
-                continue
-
-            parts = line.split(",")
-
-            if len(parts) != 3:
-                continue
-
-            service_code = parts[0].strip()
-            service_name = parts[1].strip()
-            fee = float(parts[2].strip())
-
-            service = Service(service_code, service_name, fee)
-            services.insert_sorted(service)
-
+def load_services(filename="services.txt"):
+    services = []
+    try:
+        with open(filename, "r") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                parts = [p.strip() for p in line.split(",")]
+                if len(parts) != 3:
+                    continue
+                services.append(Service(parts[0], parts[1], float(parts[2])))
+    except FileNotFoundError:
+        print(f"Error: could not find {filename}")
+    services.sort(key=service_name_key)
     return services
 
-# This function is use to write all the reports to a file
-def write_report(reports, filename):
-    current = reports.head
-    count = 0
 
-    with open(filename, "w") as file:
-        while current is not None:
-            count += 1
-            r = current.data
+def save_members(members, filename="members.txt"):
+    with open(filename, "w") as f:
+        for m in members:
+            f.write(f"{m.person_id},{m.name},{m.street},{m.city},{m.state},{m.zip_code},{m.status}\n")
 
-            file.write(f"----- Report number {count} -----\n")
-            file.write(f"Current Date/Time: {r.current_datetime}\n")
-            file.write(f"Service Date: {r.service_date}\n")
-            file.write(f"Provider ID: {r.provider_id}\n")
-            file.write(f"Member ID: {r.member_id}\n")
-            file.write(f"Service Code: {r.service_code}\n")
-            file.write(f"Comments: {r.comments}\n")
-            file.write("\n")
 
-            current = current.next
-
-    print(f"Reports written to {filename}")
+def save_providers(providers, filename="providers.txt"):
+    with open(filename, "w") as f:
+        for p in providers:
+            f.write(f"{p.person_id},{p.name},{p.street},{p.city},{p.state},{p.zip_code}\n")
