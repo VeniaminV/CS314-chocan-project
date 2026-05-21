@@ -76,3 +76,4 @@ class Report:
 
     def get_name(self):
          return self.current_datetime
+    
