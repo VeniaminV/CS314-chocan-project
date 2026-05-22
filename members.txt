@@ -1,5 +1,6 @@
-111111111,Ve Nguyen,123 qwe,Portland,OR,123123,active
-222222222,Chaz,456 asd,Portland,OR,234234,suspended
-333333333,Venya,789 zxc,Portland,OR,345345,active
 444444444,Austin,789 asd,Portland,OR,456456,active
+666666666,Bob,489,Portland,OR,12345,active
+222222222,Chaz,456 asd,Portland,OR,234234,suspended
 555555555,Monserrat,789 qwe,Portland,OR,567567,active
+111111111,Ve Nguyen,123 qwe,Portland,OR,123123,active
+333333333,Venya,789 zxc,Portland,OR,345345,active
