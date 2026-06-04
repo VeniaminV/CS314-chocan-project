@@ -1,6 +1,11 @@
 444444444,Austin,789 asd,Portland,OR,456456,active
-666666666,Bob,489,Portland,OR,12345,active
+666666666,Bob,489 elm,Portland,OR,12345,active
 222222222,Chaz,456 asd,Portland,OR,234234,suspended
+777777777,Diana Prince,321 Oak Ave,Seattle,WA,98101,active
+888888888,Frank Castle,654 Pine Rd,Eugene,OR,97401,suspended
+999999999,Grace Hopper,987 Maple St,Bend,OR,97702,active
+101010101,Henry Ford,111 River Ln,Salem,OR,97301,active
+121212121,Isla Fisher,222 Sunset Blvd,Portland,OR,97202,suspended
 555555555,Monserrat,789 qwe,Portland,OR,567567,active
 111111111,Ve Nguyen,123 qwe,Portland,OR,123123,active
-333333333,Venya,789 zxc,Portland,OR,345345,active
+333333333,Venya,789 zxc,Portland,CA,345345,active
