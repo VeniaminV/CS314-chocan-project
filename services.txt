@@ -1,3 +1,9 @@
 598470,Dietitian Session,100
 883948,Aerobics Exercise,80
 123456,Therapy Session,120
+234567,Internist Consult,150
+345678,Nutrition Coaching,90
+456789,Stress Management,110
+567890,Group Counseling,70
+678901,Personal Training,95
+ 
